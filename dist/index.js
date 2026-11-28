@@ -36,7 +36,7 @@
     "  transition: opacity 0.3s ease;",
     "}",
     "#tb-dimmer-layer {",
-    "  position: fixed; inset: 0; z-index: 2147483646; pointer-events: none;",
+    "  position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2147483646; pointer-events: none;",
     "  background: #000; opacity: 0; transition: opacity 0.25s ease;",
     "}"
   ].join("\n");
@@ -59,7 +59,8 @@
     "http://192.168.68.66:3002",
     "http://192.168.68.66:5380",
     "http://192.168.68.122:5380",
-    "https://news.ycombinator.com"
+    "http://192.168.68.122:8123",
+    "http://192.168.68.66:8088"
   ];
 
   function getFocusable() {
@@ -125,7 +126,7 @@
   window.addEventListener("keydown", function (e) {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     var target = (e.composedPath && e.composedPath()[0]) || e.target;
-    if (target && target.matches && target.matches(":read-write, select, input[type='range']")) return;
+    if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
 
     var code = e.keyCode;
     var k = e.key;
